@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuga Best - Akcije</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <div class="logo-col"><a href="index.html">NUGA BEST</a></div>
+            <nav>
+                <a href="index.html">Početna</a>
+                <div class="dropdown-container">
+                    <span class="dropdown-trigger">Proizvodi ▼</span>
+                    <div class="dropdown-menu">
+                        <a href="proizvodi.html">Svi proizvodi</a>
+                        <a href="keramika.html">Keramika</a>
+                    </div>
+                </div>
+                <a href="onama.html">O nama</a>
+                <a href="akcije.html" class="active">Akcije</a>
+                <a href="obavijesti.html">Obavijesti</a>
+                <a href="kontakt.html">Kontakt</a>
+                <a href="admin.html" class="admin-nav-btn">⚙️ Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-cell">
+            <h1 id="hero-naslov">POSEBNE AKCIJE</h1>
+            <p id="hero-podnaslov">Iskoristite najbolje ponude i popuste.</p>
+        </div>
+    </div>
+
+    <div class="container sekcija">
+        <h2>Posebne Ponude</h2>
+        <div id="web-akcije-lista" class="grid-layout"></div>
+    </div>
+
+    <footer>
+        <div class="container footer-cols">
+            <div class="footer-col">
+                <h3 style="color:var(--primary-color); margin-bottom:10px;">NUGA BEST</h3>
+                <p style="opacity:0.7;">Saloni i prodaja medicinske opreme.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <p id="txt-kontakt-adresa">Adresa salona</p>
+                <p id="txt-kontakt-telefon">Telefon</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            inicijalizirajWebSustav();
+        });
+    </script>
+</body>
+</html>

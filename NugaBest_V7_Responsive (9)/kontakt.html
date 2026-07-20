@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuga Best - Kontakt</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <div class="logo-col"><a href="index.html">NUGA BEST</a></div>
+            <nav>
+                <a href="index.html">Početna</a>
+                <div class="dropdown-container">
+                    <span class="dropdown-trigger">Proizvodi ▼</span>
+                    <div class="dropdown-menu">
+                        <a href="proizvodi.html">Svi proizvodi</a>
+                        <a href="keramika.html">Keramika</a>
+                    </div>
+                </div>
+                <a href="onama.html">O nama</a>
+                <a href="akcije.html">Akcije</a>
+                <a href="obavijesti.html">Obavijesti</a>
+                <a href="kontakt.html" class="active">Kontakt</a>
+                <a href="admin.html" class="admin-nav-btn">⚙️ Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-cell">
+            <h1 id="hero-naslov">KONTAKTIRAJTE NAS</h1>
+            <p id="hero-podnaslov">Stojimo vam na raspolaganju za sva pitanja.</p>
+        </div>
+    </div>
+
+    <div class="container sekcija">
+        <h2>Kontakt Podaci</h2>
+        <div class="card" style="max-width:500px; margin-top:20px;">
+            <p style="margin-bottom:10px;"><strong>Adresa:</strong> <span id="txt-kontakt-adresa">-</span></p>
+            <p style="margin-bottom:10px;"><strong>Telefon / Mobitel:</strong> <span id="txt-kontakt-telefon">-</span></p>
+            <p style="margin-bottom:10px;"><strong>Radno Vrijeme:</strong> <span id="txt-kontakt-vrijeme">-</span></p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-cols">
+            <div class="footer-col">
+                <h3 style="color:var(--primary-color); margin-bottom:10px;">NUGA BEST</h3>
+                <p style="opacity:0.7;">Saloni i prodaja medicinske opreme.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <p id="txt-kontakt-adresa">Adresa salona</p>
+                <p id="txt-kontakt-telefon">Telefon</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            inicijalizirajWebSustav();
+        });
+    </script>
+</body>
+</html>

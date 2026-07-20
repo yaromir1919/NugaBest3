@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuga Best - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body class="admin-body">
+
+    <div id="login-block" class="login-card">
+        <h2>Nuga Best Admin</h2>
+        <div class="form-group">
+            <label>Lozinka</label>
+            <input type="password" id="pass-field" placeholder="Unesite lozinku">
+        </div>
+        <button onclick="provjeriLozinkuZaAdmin()" class="btn btn-full">PRIJAVI SE</button>
+    </div>
+
+    <div id="dashboard-block" class="admin-split-body" style="display:none;">
+        
+        <aside class="admin-sidebar">
+            <div class="admin-brand">NUGA BEST CMS</div>
+            <nav class="admin-menu">
+                <button class="admin-nav-btn active" onclick="prikaziAdminTab('tab-pocetna', this)">🏠 Početna</button>
+                <button class="admin-nav-btn" onclick="prikaziAdminTab('tab-proizvodi', this)">📦 Proizvodi</button>
+                <button class="admin-nav-btn" onclick="prikaziAdminTab('tab-keramika', this)">💎 Keramika</button>
+                <button class="admin-nav-btn" onclick="prikaziAdminTab('tab-akcije', this)">🏷️ Akcije</button>
+                <button class="admin-nav-btn" onclick="prikaziAdminTab('tab-obavijesti', this)">📢 Obavijesti</button>
+                <button class="admin-nav-btn" onclick="prikaziAdminTab('tab-onama', this)">ℹ️ O nama</button>
+                <button class="admin-nav-btn" onclick="prikaziAdminTab('tab-kontakt', this)">📞 Kontakt</button>
+                <button class="admin-nav-btn" onclick="prikaziAdminTab('tab-postavke', this)">🎨 Postavke & Boje</button>
+            </nav>
+        </aside>
+
+        <main class="admin-main-pane">
+            
+            <section id="tab-pocetna" class="admin-tab-content active">
+                <h2>Uredi Početnu Stranicu</h2>
+                <div class="form-group">
+                    <label>Glavni Naslov (Hero)</label>
+                    <input type="text" id="hero-title-input" placeholder="VAŠ PARTNER ZA ZDRAV ŽIVOT">
+                </div>
+                <div class="form-group">
+                    <label>Podnaslov (Hero)</label>
+                    <input type="text" id="hero-subtitle-input" placeholder="Vrhunski korejski proizvodi...">
+                </div>
+                <button onclick="spremiPocetnu()" class="btn">Spremi Početnu</button>
+            </section>
+
+            <section id="tab-proizvodi" class="admin-tab-content">
+                <h2>Upravljanje Proizvodima</h2>
+                <div class="admin-card-form">
+                    <h3>Dodaj Novi Proizvod</h3>
+                    <div class="form-group">
+                        <label>Naziv Proizvoda</label>
+                        <input type="text" id="p-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Opis</label>
+                        <textarea id="p-desc" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Cijena</label>
+                        <input type="text" id="p-price">
+                    </div>
+                    <div class="form-group">
+                        <label>Slika Proizvoda (Prevuci sliku ili unesite URL)</label>
+                        <div id="drop-zone-p" class="drop-zone">
+                            <p>Prevuci sliku ovdje ili klikni za odabir</p>
+                            <input type="file" id="p-file" accept="image/*" style="display:none;">
+                            <img id="p-preview" class="img-preview" alt="Preview">
+                        </div>
+                        <input type="text" id="p-img" placeholder="Ili zalijepite URL slike..." style="margin-top:8px;">
+                    </div>
+                    <button onclick="dodajProizvod()" class="btn">Dodaj Proizvod</button>
+                </div>
+                <hr style="margin:20px 0;">
+                <h3>Postojeći Proizvodi</h3>
+                <div id="admin-proizvodi-lista" class="admin-item-grid"></div>
+            </section>
+
+            <section id="tab-keramika" class="admin-tab-content">
+                <h2>Turmanijeva Keramika</h2>
+                <div class="admin-card-form">
+                    <h3>Dodaj Keramički Proizvod</h3>
+                    <div class="form-group">
+                        <label>Naziv</label>
+                        <input type="text" id="k-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Opis</label>
+                        <textarea id="k-desc" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Slika</label>
+                        <div id="drop-zone-k" class="drop-zone">
+                            <p>Prevuci sliku ovdje ili klikni za odabir</p>
+                            <input type="file" id="k-file" accept="image/*" style="display:none;">
+                            <img id="k-preview" class="img-preview" alt="Preview">
+                        </div>
+                        <input type="text" id="k-img" placeholder="Ili zalijepite URL..." style="margin-top:8px;">
+                    </div>
+                    <button onclick="dodajKeramiku()" class="btn">Dodaj Keramiku</button>
+                </div>
+                <hr style="margin:20px 0;">
+                <h3>Postojeća Keramika</h3>
+                <div id="admin-keramika-lista" class="admin-item-grid"></div>
+            </section>
+
+            <section id="tab-akcije" class="admin-tab-content">
+                <h2>Upravljanje Akcijama</h2>
+                <div class="admin-card-form">
+                    <h3>Dodaj Novu Akciju</h3>
+                    <div class="form-group">
+                        <label>Naziv Akcije</label>
+                        <input type="text" id="a-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Opis</label>
+                        <textarea id="a-desc" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Popust / Oznaka</label>
+                        <input type="text" id="a-disc" placeholder="npr. -20%">
+                    </div>
+                    <div class="form-group">
+                        <label>Slika</label>
+                        <div id="drop-zone-a" class="drop-zone">
+                            <p>Prevuci sliku ovdje ili klikni za odabir</p>
+                            <input type="file" id="a-file" accept="image/*" style="display:none;">
+                            <img id="a-preview" class="img-preview" alt="Preview">
+                        </div>
+                        <input type="text" id="a-img" placeholder="Ili zalijepite URL..." style="margin-top:8px;">
+                    </div>
+                    <button onclick="dodajAkciju()" class="btn">Dodaj Akciju</button>
+                </div>
+                <hr style="margin:20px 0;">
+                <h3>Aktivne Akcije</h3>
+                <div id="admin-akcije-lista" class="admin-item-grid"></div>
+            </section>
+
+            <section id="tab-obavijesti" class="admin-tab-content">
+                <h2>Upravljanje Obavijestima</h2>
+                <div class="admin-card-form">
+                    <h3>Dodaj Obavijest</h3>
+                    <div class="form-group">
+                        <label>Naslov Obavijesti</label>
+                        <input type="text" id="o-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Sadržaj Obavijesti</label>
+                        <textarea id="o-desc" rows="4"></textarea>
+                    </div>
+                    <button onclick="dodajObavijest()" class="btn">Objavi Obavijest</button>
+                </div>
+                <hr style="margin:20px 0;">
+                <h3>Objavljene Obavijesti</h3>
+                <div id="admin-obavijesti-lista" class="admin-item-grid"></div>
+            </section>
+
+            <section id="tab-onama" class="admin-tab-content">
+                <h2>Uredi "O nama" Stranicu</h2>
+                <div class="form-group">
+                    <label>Tekst o poduzeću i salonima</label>
+                    <textarea id="onama-tekst" rows="8"></textarea>
+                </div>
+                <button onclick="spremiONama()" class="btn">Spremi Sadržaj</button>
+            </section>
+
+            <section id="tab-kontakt" class="admin-tab-content">
+                <h2>Uredi Kontakt Podatke</h2>
+                <div class="form-group">
+                    <label>Adresa Salona</label>
+                    <input type="text" id="c-adresa">
+                </div>
+                <div class="form-group">
+                    <label>Telefon / Mobitel</label>
+                    <input type="text" id="c-telefon">
+                </div>
+                <div class="form-group">
+                    <label>Radno Vrijeme</label>
+                    <input type="text" id="c-vrijeme">
+                </div>
+                <button onclick="spremiKontakt()" class="btn">Spremi Kontakt</button>
+            </section>
+
+            <section id="tab-postavke" class="admin-tab-content">
+                <h2>Postavke Dizajna</h2>
+                <div class="form-group">
+                    <label>Primarna Boja Sajta</label>
+                    <input type="color" id="pal-primarna" value="#8E24AA">
+                </div>
+                <div class="form-group">
+                    <label>Pozadinska Boja</label>
+                    <input type="color" id="pal-pozadina" value="#ffffff">
+                </div>
+                <button onclick="spremiBoje()" class="btn">Spremi Stilove</button>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            inicijalizirajWebSustav();
+            inicijalizirajDragAndDrop();
+        });
+    </script>
+</body>
+</html>
